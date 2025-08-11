@@ -1,13 +1,18 @@
-import os
 import glob
-import torch
-import random
 import itertools
-import torchaudio
-import numpy as np
-
-from tqdm import tqdm
+import logging
+import os
+import random
 from typing import List
+
+import numpy as np
+import torch
+import torchaudio
+from tqdm import tqdm
+
+logging.basicConfig()
+log = logging.getLogger(__name__)
+log.setLevel(level=os.environ.get("LOGLEVEL", "INFO"))
 
 
 class MedleyDBDataset(torch.utils.data.Dataset):
@@ -54,6 +59,7 @@ class MedleyDBDataset(torch.utils.data.Dataset):
                 filtered_mix_dirs.append(mix_dir)
 
         self.mix_dirs = filtered_mix_dirs
+        log.info(f"Found {len(self.mix_dirs)} mixes in {self.root_dirs}")
         self.mix_dirs = self.mix_dirs[indices[0] : indices[1]]  # select subset
         self.items_since_load = self.buffer_reload_rate
 
@@ -149,8 +155,7 @@ class MedleyDBDataset(torch.utils.data.Dataset):
             if nbytes_loaded > self.buffer_size_gb * 1e9:
                 break
 
-        print(len(self.examples))
-        print()
+        log.info(f"Loaded {len(self.examples)} examples into RAM")
 
     def __len__(self):
         return self.num_examples_per_epoch

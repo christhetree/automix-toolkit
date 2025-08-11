@@ -209,8 +209,8 @@ class Mixer(torch.nn.Module):
     def __init__(
         self,
         sample_rate: float,
-        min_gain_dB: int = -48.0,
-        max_gain_dB: int = 24.0,
+        min_gain_dB: float = -48.0,
+        max_gain_dB: float = 24.0,
     ) -> None:
         super().__init__()
         self.num_params = 2
